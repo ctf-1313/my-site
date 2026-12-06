@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио студента</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; }
+        html { scroll-behavior: smooth; }
+
+        /* Меню */
+        nav {
+            position: sticky; top: 0; background: #2c3e50; padding: 15px 20px;
+            display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; z-index: 100;
+        }
+        nav a {
+            color: #fff; text-decoration: none; font-weight: 500;
+            padding: 5px 10px; border-radius: 4px; transition: background 0.3s;
+        }
+        nav a:hover { background: #34495e; }
+
+        /* Секции */
+        section { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
+        section h2 { font-size: 28px; margin-bottom: 25px; color: #2c3e50; text-align: center; }
+
+        /* Главная */
+        #home {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: #fff; text-align: center; padding: 100px 20px; max-width: 100%;
+        }
+        #home h1 { font-size: 42px; margin-bottom: 15px; }
+        #home p { font-size: 18px; opacity: 0.9; }
+        .btn {
+            display: inline-block; margin-top: 25px; padding: 12px 30px;
+            background: #fff; color: #2c3e50; text-decoration: none;
+            border-radius: 30px; font-weight: 600; transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.05); }
+
+        /* Обо мне */
+        .about { display: flex; gap: 30px; align-items: center; flex-wrap: wrap; }
+        .about img {
+            width: 220px; height: 220px; object-fit: cover;
+            border-radius: 50%; border: 4px solid #4ca1af; flex-shrink: 0;
+        }
+        .about-text { flex: 1; min-width: 260px; }
+        .about-text p { margin-bottom: 12px; }
+
+        /* Портфолио */
+        .gallery {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #f8f9fa; border-radius: 10px; overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); }
+        .card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .card-body { padding: 15px; }
+        .card-body h3 { font-size: 17px; margin-bottom: 6px; color: #2c3e50; }
+        .card-body p { font-size: 14px; color: #666; }
+
+        /* Форма */
+        form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+        form input, form textarea {
+            padding: 12px; border: 1px solid #ccc; border-radius: 6px;
+            font-size: 15px; font-family: inherit;
+        }
+        form textarea { resize: vertical; min-height: 110px; }
+        form button {
+            padding: 12px; background: #2c3e50; color: #fff; border: none;
+            border-radius: 6px; font-size: 16px; cursor: pointer; transition: background 0.3s;
+        }
+        form button:hover { background: #4ca1af; }
+        .error { color: #c0392b; font-size: 13px; display: none; }
+        .error.show { display: block; }
+        .success { color: #27ae60; font-size: 15px; text-align: center; display: none; }
+        .success.show { display: block; }
+
+        /* Футер */
+        footer {
+            background: #2c3e50; color: #ecf0f1; text-align: center;
+            padding: 30px 20px; margin-top: 40px;
+        }
+        footer a { color: #4ca1af; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        .socials { margin: 15px 0; display: flex; justify-content: center; gap: 20px; }
+        .socials a { font-weight: 600; }
+
+        @media (max-width: 600px) {
+            #home h1 { font-size: 30px; }
+            nav { gap: 12px; padding: 12px 10px; }
+            .about { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- МЕНЮ -->
+<nav>
+    <a href="#home">Главная</a>
+    <a href="#about">Обо мне</a>
+    <a href="#portfolio">Портфолио</a>
+    <a href="#contacts">Контакты</a>
+</nav>
+
+<!-- ГЛАВНАЯ -->
+<section id="home">
+    <h1>Иван Петров</h1>
+    <p>Студент, начинающий веб-разработчик</p>
+    <a href="#portfolio" class="btn">Смотреть работы</a>
+</section>
+
+<!-- ОБО МНЕ -->
+<section id="about">
+    <h2>Обо мне</h2>
+    <div class="about">
+        <img src="https://via.placeholder.com/220" alt="Моё фото">
+        <div class="about-text">
+            <p>Привет! Меня зовут Иван, я студент и изучаю веб-разработку. Мне интересно создавать удобные и красивые сайты, разбираться в вёрстке и постепенно осваивать новые технологии.</p>
+            <p>В учёбе я работаю с таблицами Excel, выполняю расчётные задания и учусь оформлять результаты. Этот сайт — моя первая полноценная работа по HTML и CSS: здесь есть адаптивная вёрстка, меню с плавной прокруткой, галерея и форма с проверкой email.</p>
+            <p>Я продолжаю учиться, собираю портфолио и открыт к учебным проектам и стажировкам.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ПОРТФОЛИО -->
+<section id="portfolio">
+    <h2>Портфолио</h2>
+    <div class="gallery">
+        <div class="card">
+            <img src="https://via.placeholder.com/400x180" alt="Сайт-визитка">
+            <div class="card-body">
+                <h3>Сайт-визитка</h3>
+                <p>HTML, CSS, адаптивная вёрстка, форма с валидацией.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://via.placeholder.com/400x180" alt="Работа в Excel">
+            <div class="card-body">
+                <h3>Расчёты в Excel</h3>
+                <p>Лабораторная работа: формулы, сводные таблицы, анализ данных.</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://via.placeholder.com/400x180" alt="Расчётная работа">
+            <div class="card-body">
+                <h3>Расчётная работа</h3>
+                <p>Вычисления по предмету, оформление результатов.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contacts">
+    <h2>Контакты</h2>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Ваше имя" required>
+        <input type="email" id="email" placeholder="Ваш Email" required>
+        <span class="error" id="emailError">Введите корректный email (должен содержать @)</span>
+        <textarea id="message" placeholder="Сообщение" required></textarea>
+        <button type="submit">Отправить</button>
+        <p class="success" id="successMsg">Спасибо! Форма проверена (демо-режим).</p>
+    </form>
+</section>
+
+<!-- ФУТЕР -->
+<footer>
+    <p>© 2025 Иван Петров. Все права защищены.</p>
+    <div class="socials">
+        <a href="https://t.me/username" target="_blank">Telegram</a>
+        <a href="https://vk.com/username" target="_blank">VK</a>
+    </div>
+    <p>
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a> ·
+        <a href="mailto:example@mail.ru">example@mail.ru</a>
+    </p>
+</footer>
+
+<script>
+    const form = document.getElementById('contactForm');
+    const email = document.getElementById('email');
+    const emailError = document.getElementById('emailError');
+    const successMsg = document.getElementById('successMsg');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const value = email.value.trim();
+        if (value.indexOf('@') === -1 || value.indexOf('.') === -1) {
+            emailError.classList.add('show');
+            successMsg.classList.remove('show');
+            return;
+        }
+        emailError.classList.remove('show');
+        successMsg.classList.add('show');
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
